@@ -36,13 +36,21 @@ class PaymentGatewayFactory:
         raw_gateway: PaymentGatewayPort
 
         if method == PaymentMethod.PIX:
-            raw_gateway = PixPaymentGateway(simulate_network_failure=simulate_network_failure)
+            raw_gateway = PixPaymentGateway(
+                simulate_network_failure=simulate_network_failure
+            )
         elif method == PaymentMethod.CREDIT_CARD:
-            raw_gateway = CreditCardPaymentGateway(simulate_network_failure=simulate_network_failure)
+            raw_gateway = CreditCardPaymentGateway(
+                simulate_network_failure=simulate_network_failure
+            )
         elif method == PaymentMethod.BOLETO:
-            raw_gateway = BoletoPaymentGateway(simulate_network_failure=simulate_network_failure)
+            raw_gateway = BoletoPaymentGateway(
+                simulate_network_failure=simulate_network_failure
+            )
         else:
-            raise ValueError(f"Método de pagamento não suportado pela fábrica: {method}")
+            raise ValueError(
+                f"Método de pagamento não suportado pela fábrica: {method}"
+            )
 
         if self.enable_resilience:
             return ResilientPaymentGateway(
