@@ -7,7 +7,7 @@ Aceito
 O agregado `Order` precisa ser salvo e consultado durante as transições de seu ciclo de vida. Amarrar a camada de aplicação diretamente a queries SQL ou dependências pesadas de ORMs (como SQLAlchemy ou Django ORM) criaria lentidão na suíte de testes unitários e acoplamento a um banco de dados relacional específico.
 
 ## Decisão
-Decidimos implementar o padrão **Repository** por meio da porta abstrata `OrderRepositoryPort` no domínio, com um adaptador inicial de alto desempenho `InMemoryOrderRepository` (dicionário thread-safe em memória com deep copy conceitual), projetado para ser substituível por adaptadores SQLite ou PostgreSQL sem qualquer impacto sobre os Casos de Uso.
+Decidimos implementar o padrão **Repository** por meio da porta abstrata `OrderRepositoryPort` no domínio, com um adaptador inicial de alto desempenho `InMemoryOrderRepository` (dicionário em memória com acesso protegido por `RLock`; os pedidos são guardados por referência, sem cópia), projetado para ser substituível por adaptadores SQLite ou PostgreSQL sem qualquer impacto sobre os Casos de Uso.
 
 ## Alternativas Consideradas e Motivos de Descarte
 1. **Active Record (ORM onde a entidade herda de Model):**
@@ -17,7 +17,7 @@ Decidimos implementar o padrão **Repository** por meio da porta abstrata `Order
 
 ## Consequências
 ### Positivas
-* **Execução Instantânea de Testes:** A suíte de 37 testes automatizados roda em menos de 0.5 segundo, sem necessidade de levantar contêineres de banco de dados.
+* **Execução Instantânea de Testes:** A suíte de testes, atualmente com 44 testes automatizados, foi concluída em aproximadamente 0,66 segundo na validação mais recente, sem necessidade de levantar contêineres de banco de dados.
 * **Isolamento de Domínio:** A entidade `Order` não herda de nenhuma superclasse de banco e permanece um objeto Python puro.
 * **Extensibilidade:** Para plugar PostgreSQL em produção, basta criar `SqliteOrderRepository` implementando a mesma interface `OrderRepositoryPort`.
 

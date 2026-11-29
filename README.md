@@ -90,7 +90,7 @@ docker compose up --build
 
 ## 🧪 Como Executar a Suíte de Testes Automatizados
 
-O sistema conta com 37 testes automatizados cobrindo invariantes de negócio, padrões de projeto e tolerância a falhas.
+O sistema conta com 44 testes automatizados cobrindo invariantes de negócio, padrões de projeto e tolerância a falhas.
 
 ```bash
 # Execução com Pytest:

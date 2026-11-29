@@ -81,7 +81,7 @@ Os testes específicos de resiliência verificam:
 - Abertura do circuito após falhas de um gateway lento.
 - Comportamento de fail-fast para chamadas com o circuito aberto.
 
-**Validação geral:** a suíte completa foi executada com `python3 -m pytest -v`, resultando em **26 testes aprovados**.
+**Validação registrada na implementação:** na execução realizada à época, a suíte completa continha **26 testes aprovados**. Em uma validação posterior, já com a suíte ampliada, foram aprovados **44 testes** com `python3 -m pytest -v`.
 
 ## 7.5. Benefícios e trade-offs
 
