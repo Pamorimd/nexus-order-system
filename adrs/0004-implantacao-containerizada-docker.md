@@ -24,5 +24,6 @@ Decidimos padronizar a execução e implantação da aplicação através de con
 ### Negativas
 * **Requisito de Instalação do Docker Daemon:** A máquina que executar o contêiner precisa do Docker e Docker Compose previamente instalados.
 
-## Pull Request
-Implementado via Pull Request [#4](https://github.com/Pamorimd/nexus-order-system/pull/4) (feat/dockerfile-and-compose-configuration).
+## Implementação
+
+O `Dockerfile` e o `docker-compose.yml` foram incluídos no commit inicial de estruturação do projeto ([287a995](https://github.com/Pamorimd/nexus-order-system/commit/287a995)). Esta decisão foi formalizada neste ADR no commit `a7f0e40`. Não houve um Pull Request específico para a inclusão inicial desses arquivos.
